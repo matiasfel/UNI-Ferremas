@@ -55,7 +55,7 @@ git clone https://github.com/matiasfel/Proy-Ferremas-New.git
 - **Crea y activa un entorno virtual**
 
 ```bash
-python3 -m venv venv
+py -m venv venv
 MacOS: source venv/bin/activate
 Windows: cd venv/scripts/.activate
 ```
