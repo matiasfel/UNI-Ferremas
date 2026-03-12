@@ -1,19 +1,19 @@
-# 🛠️ Ferremas - Sistema de Gestión y E-commerce
+# Ferremas - Sistema de Gestión y E-commerce
 
 **Ferremas** es una plataforma desarrollada con **Django** que combina un sistema de ventas online con un completo panel administrativo.  
 La aplicación permite a los clientes comprar productos, y a los administradores gestionar pedidos, productos, usuarios, marcas, categorías y mensajes de contacto.
 
-> 🧑‍💻 Este proyecto fue realizado de forma individual por mi, [@matiasfel](https://github.com/matiasfel) como trabajo universitario.
+> Este proyecto fue realizado de forma individual por mi, [@matiasfel](https://github.com/matiasfel) como trabajo universitario.
 
 ---
-### 🛍️ Sitio público (Landing)
+### Sitio público (Landing)
 - Visualización de productos por categoría y marca.
 - Filtro de productos, precios y búsqueda.
 - Carrito de compras persistente para usuarios autenticados y anónimos.
 - Sistema de checkout con Webpay Plus (Transbank).
 - Página de contacto con almacenamiento de mensajes.
 
-### 🔐 Autenticación
+### Autenticación
 - Registro e inicio de sesión personalizados.
 - Roles de usuario con permisos diferenciados:
   - `CLIENTE`
@@ -22,7 +22,7 @@ La aplicación permite a los clientes comprar productos, y a los administradores
   - `CONTADOR`
   - `ADMINISTRADOR`
 
-### 🖥️ Panel de administración (admin_panel)
+### Panel de administración (admin_panel)
 - Dashboard con resumen general.
 - Gestión CRUD de:
   - Productos
@@ -33,18 +33,18 @@ La aplicación permite a los clientes comprar productos, y a los administradores
 - Visualización de mensajes de contacto (no editable).
 - Módulo de configuración (placeholder "Próximamente").
 
-## ⚙️ Tecnologías usadas
+## Tecnologías usadas
 
-- 🐍 Python 3.13
-- 🌐 Django 5.x
-- 💳 Webpay Plus (Transbank SDK)
-- 🧠 SQLite (en desarrollo)
-- 🎨 Bootstrap 5 + Tailwind CSS para estilos
-- 🧪 Django Messages, Humanize, Widget Tweaks
+- Python 3.13
+- Django 5.x
+- Webpay Plus (Transbank SDK)
+- SQLite (en desarrollo)
+- Bootstrap 5 + Tailwind CSS para estilos
+- Django Messages, Humanize, Widget Tweaks
 
 ---
 
-## 🚀 Instalación
+## Instalación
 
 - **Clona el repositorio**
 
@@ -83,7 +83,7 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 
-## 👥 Usuarios y Roles
+## Usuarios y Roles
 
 La aplicación utiliza un modelo de usuario personalizado (`CustomUser`) que hereda de `AbstractUser` y permite la asignación de diferentes roles con permisos específicos. Los roles disponibles son:
 
@@ -102,7 +102,7 @@ Cada usuario puede tener además:
 - Estado de actividad (`is_active`)
 - Permiso de acceso al panel (`is_staff`)
 
-## 🛡️ Acceso al Panel Administrativo
+## Acceso al Panel Administrativo
 
 Solo los usuarios con roles **ADMINISTRADOR**, **VENDEDOR**, **BODEGUERO** o **CONTADOR** tienen acceso al panel administrativo.
 
