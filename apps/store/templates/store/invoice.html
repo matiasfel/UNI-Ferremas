@@ -1,0 +1,186 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 12px;
+        color: #1e293b;
+        background-color: #f8fafc;
+        padding: 30px;
+      }
+
+      .container {
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 10px;
+        border: 1px solid #e2e8f0;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 25px;
+      }
+
+      .header h1 {
+        margin: 0;
+        font-size: 22px;
+        color: #0f172a;
+      }
+
+      .header p {
+        margin: 5px 0 0;
+        color: #64748b;
+      }
+
+      .info {
+        margin-bottom: 20px;
+      }
+
+      .info p {
+        margin: 3px 0;
+      }
+
+      .info strong {
+        color: #334155;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+        font-size: 11px;
+      }
+
+      thead {
+        background-color: #f1f5f9;
+      }
+
+      th {
+        padding: 8px;
+        text-align: center;
+        font-weight: 600;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      td {
+        padding: 7px;
+        text-align: center;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      tr:nth-child(even) {
+        background-color: #f8fafc;
+      }
+
+      .totals {
+        margin-top: 25px;
+        width: 100%;
+      }
+
+      .totals-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 5px 0;
+        font-size: 12px;
+      }
+
+      .totals-row strong {
+        color: #0f172a;
+      }
+
+      .total-final {
+        font-size: 15px;
+        font-weight: bold;
+        border-top: 2px solid #e2e8f0;
+        margin-top: 10px;
+        padding-top: 10px;
+      }
+
+      .discount {
+        color: #16a34a;
+      }
+
+      .footer {
+        margin-top: 30px;
+        text-align: center;
+        font-size: 10px;
+        color: #94a3b8;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>FERREMAS</h1>
+        <p>Boleta de compra</p>
+      </div>
+
+      <div class="info">
+        <p><strong>Orden:</strong> #{{ order.id }}</p>
+        <p><strong>Cliente:</strong> {{ order.user.username }}</p>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>SKU</th>
+            <th>Cantidad</th>
+            <th>Precio</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for item in items %}
+          <tr>
+            <td>{{ item.product_name }}</td>
+            <td>{{ item.sku }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>${{ item.price }}</td>
+            <td>${{ item.subtotal }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="totals">
+        <div class="totals-row">
+          <span>Subtotal:</span>
+          <span>${{ subtotal }}</span>
+        </div>
+
+        <div class="totals-row">
+          <span>IVA (19%):</span>
+          <span>${{ tax }}</span>
+        </div>
+
+        <div class="totals-row">
+          <span>Envío:</span>
+          <span>
+            {% if shipping == 0 %} Gratis {% else %} ${{ shipping }} {% endif %}
+          </span>
+        </div>
+
+        {% if discount and discount > 0 %}
+        <div class="totals-row discount">
+          <span>Descuento:</span>
+          <span>- ${{ discount }}</span>
+        </div>
+        {% endif %}
+
+        <div class="totals-row total-final">
+          <strong>Total:</strong>
+          <strong>${{ total }}</strong>
+        </div>
+      </div>
+
+      <div class="footer">
+        <p>Gracias por tu compra</p>
+      </div>
+    </div>
+  </body>
+</html>

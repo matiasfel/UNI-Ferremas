@@ -1,4 +1,4 @@
-from decimal import Decimal
+from decimal import Decimal, ROUND_HALF_UP
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
@@ -12,6 +12,10 @@ from transbank.error.transbank_error import TransbankError
 from django.views.decorators.csrf import csrf_exempt
 
 from django.core.paginator import Paginator
+
+from weasyprint import HTML
+from django.http import HttpResponse
+from django.template.loader import render_to_string
 
 def products(request):
     query = request.GET.get('q', '')
@@ -292,3 +296,54 @@ def order_detail(request, pk):
         'total': total,
     }
     return render(request, 'store/order_detail.html', context)
+
+# pdf download funciton
+
+@login_required
+def download_invoice(request, order_id):
+    order = get_object_or_404(Order, id=order_id, user=request.user)
+    items = order.items.all()
+
+    # Cálculos
+    subtotal = sum(item.subtotal for item in items)
+
+    tax = (subtotal * Decimal('0.19')).quantize(Decimal('1'), rounding=ROUND_HALF_UP)
+
+    shipping = Decimal('3990')
+    discount = Decimal('0')
+
+    if subtotal >= Decimal('50000'):
+        shipping = Decimal('0')
+        discount = Decimal('3990')
+
+    total = (subtotal + tax + shipping - discount).quantize(Decimal('1'), rounding=ROUND_HALF_UP)
+
+    # Convertir a int (opcional pero recomendado para CLP)
+    subtotal = int(subtotal)
+    tax = int(tax)
+    shipping = int(shipping)
+    discount = int(discount)
+    total = int(total)
+
+    # Render HTML
+    html_string = render_to_string('store/invoice.html', {
+        'order': order,
+        'items': items,
+        'subtotal': subtotal,
+        'tax': tax,
+        'shipping': shipping,
+        'discount': discount,
+        'total': total,
+    })
+
+    # Generar PDF
+    pdf = HTML(
+        string=html_string,
+        base_url=request.build_absolute_uri('/')
+    ).write_pdf()
+
+    # Respuesta
+    response = HttpResponse(pdf, content_type='application/pdf')
+    response['Content-Disposition'] = f'attachment; filename="boleta_{order.user.username}_{order.id}.pdf"'
+
+    return response

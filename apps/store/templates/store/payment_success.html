@@ -114,6 +114,9 @@
             <a href="{% url 'store:detail' order.id %}" class="btn btn-outline-primary btn-lg rounded-pill px-5 ms-2">
                 Ver detalle del pedido
             </a>
+            <a href="{% url 'store:download_invoice' order.id %}" class="btn btn-outline-secondary rounded-pill">
+                <img src="{% static '/images/svg/download.svg' %}" alt="Descargar boleta" height="24" width="24">
+            </a>
             {% endif %}
         </div>
     </div>

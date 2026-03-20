@@ -21,4 +21,7 @@ urlpatterns = [
     # order-related URLs
     path('orders/<int:pk>/', views.order_detail, name='detail'),
 
+    # pdf generation url
+    path('order/<int:order_id>/invoice/', views.download_invoice, name='download_invoice'),
+
 ]

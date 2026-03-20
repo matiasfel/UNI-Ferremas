@@ -97,6 +97,9 @@
         <a href="{% url 'users:profile' %}" class="btn btn-outline-secondary rounded-pill px-4">
           ← Volver a perfil
         </a>
+        <a href="{% url 'store:download_invoice' order.id %}" class="btn btn-outline-secondary rounded-pill">
+          <img src="{% static '/images/svg/download.svg' %}" alt="Descargar boleta" height="24" width="24">
+        </a>
       </div>
     </div>
   </div>

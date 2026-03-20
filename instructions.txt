@@ -33,3 +33,96 @@ Migrate
 -- py manage.py migrate
 
 Enjoy the app! :)
+
+
+
+
+
+
+
+
+-----------
+
+
+WAISYPRINT
+
+
+SOLUCIÓN EN WINDOWS
+🔹 Paso 1: instalar GTK
+
+Descargar desde aquí (oficial):
+
+👉 https://github.com/tschoonj/GTK-for-Windows-Runtime-Environment-Installer/releases
+
+Instala:
+
+👉 GTK3 Runtime
+
+🔹 Paso 2: agregar al PATH
+
+Después de instalar, agregar al PATH algo como:
+
+C:\Program Files\GTK3-Runtime Win64\bin
+
+👉 Esto es CLAVE
+
+🔹 Paso 3: probar
+python
+from weasyprint import HTML
+
+👉 Si no tira error → listo ✅
+
+⚠️ Problema real en equipos Windows
+
+Si alguien NO hace esto:
+
+❌ WeasyPrint falla
+❌ mismo error que viste tú (gobject, pango, etc.)
+
+🧠 Alternativa (muy importante que la conozcas)
+
+Si quieres evitar TODO este problema en producción:
+
+👉 podrías usar:
+
+❌ WeasyPrint (requiere sistema)
+
+✅ xhtml2pdf (solo Python)
+
+👉 pero:
+
+Librería	Calidad PDF	Facilidad
+WeasyPrint	🔥 Alta	😵 Media
+xhtml2pdf	😐 Media	😀 Fácil
+🚀 RECOMENDACIÓN REAL
+
+👉 Para tu proyecto actual:
+
+✔ Quédate con WeasyPrint (hiciste todo bien)
+✔ Solo documenta instalación por OS
+
+🧾 Lo que deberías dejar en tu README
+Windows
+1. Instalar GTK3 Runtime
+2. Agregar al PATH:
+   C:\Program Files\GTK3-Runtime Win64\bin
+3. pip install -r requirements.txt
+🧠 RESUMEN FINAL
+
+👉 En Windows SÍ funciona
+👉 Pero necesita instalación manual extra
+
+✔ No cambies tu proyecto
+✔ Solo documenta bien
+
+🔥 Conclusión honesta
+
+👉 Este problema lo tienen TODOS los que usan WeasyPrint
+👉 No es error tuyo
+👉 Es parte del stack
+
+Si quieres dejar esto ultra profesional, te hago:
+
+👉 README con instalación para Mac / Linux / Windows listo para GitHub
+
+y ya quedas con repo de nivel real 👌
