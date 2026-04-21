@@ -1,128 +1,169 @@
--------------------------------------------
-Verify if python is in the system:
+---
 
--- "python --version"
+VERIFY PYTHON INSTALLATION
 
-If python is not installed, install.
+Check if Python is installed on the system:
 
--------------------------------------------
+python --version
 
-How to install the enviroment:
+If Python is not installed, proceed to install it before continuing.
 
--- In terminal: "python -m venv venv"
+---
 
-Now, activate the enviroment:
+SETUP VIRTUAL ENVIRONMENT
 
--- MacOS Terminal: "source venv/bin/activate"
--- Windows Terminal: "cd venv/scripts/.activate"
+Create a virtual environment:
 
-Install dependencies:
+python -m venv venv
 
--- pip install -r requirements.txt
+Activate the virtual environment:
 
-Create super user:
+MacOS / Linux:
+source venv/bin/activate
 
--- py manage.py createsuperuser
+Windows:
+venv\Scripts\activate
 
-Make migrations
+---
 
--- py manage.py makemigrations
+INSTALL DEPENDENCIES
 
-Migrate
+Install project dependencies:
 
--- py manage.py migrate
+pip install -r requirements.txt
 
-Enjoy the app! :)
+---
 
+DJANGO SETUP
 
+Create a superuser:
 
+python manage.py createsuperuser
 
+Make migrations:
 
+python manage.py makemigrations
 
+Apply migrations:
 
+python manage.py migrate
 
------------
+---
 
+RUN THE APPLICATION
 
-WAISYPRINT
+Start the development server:
 
+python manage.py runserver
 
-SOLUCIÓN EN WINDOWS
-🔹 Paso 1: instalar GTK
+---
 
-Descargar desde aquí (oficial):
+WEASYPRINT CONFIGURATION
 
-👉 https://github.com/tschoonj/GTK-for-Windows-Runtime-Environment-Installer/releases
+MACOS INSTALLATION
 
-Instala:
+Step 1: Install Homebrew (if not installed)
 
-👉 GTK3 Runtime
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
-🔹 Paso 2: agregar al PATH
+Step 2: Install required libraries
 
-Después de instalar, agregar al PATH algo como:
+brew install cairo pango gdk-pixbuf libffi
+
+Step 3: Install WeasyPrint
+
+pip install weasyprint
+
+Step 4: Verify installation
+
+Run in Python:
+
+from weasyprint import HTML
+
+If no errors occur, the installation is successful.
+
+Optional (if library errors occur):
+
+For Apple Silicon:
+export DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib
+
+For Intel Macs:
+export DYLD_FALLBACK_LIBRARY_PATH=/usr/local/lib
+
+---
+
+WINDOWS INSTALLATION
+
+Step 1: Install GTK3 Runtime
+
+Download from:
+https://github.com/tschoonj/GTK-for-Windows-Runtime-Environment-Installer/releases
+
+Install:
+GTK3 Runtime
+
+Step 2: Add GTK to PATH
+
+Add the following path to the system environment variables:
 
 C:\Program Files\GTK3-Runtime Win64\bin
 
-👉 Esto es CLAVE
+This step is required for WeasyPrint to work correctly.
 
-🔹 Paso 3: probar
-python
+Step 3: Verify installation
+
+Run the following in Python:
+
 from weasyprint import HTML
 
-👉 Si no tira error → listo ✅
+If no errors occur, the installation is successful.
 
-⚠️ Problema real en equipos Windows
+---
 
-Si alguien NO hace esto:
+COMMON ISSUES ON WINDOWS
 
-❌ WeasyPrint falla
-❌ mismo error que viste tú (gobject, pango, etc.)
+If GTK is not installed or not added to PATH:
 
-🧠 Alternativa (muy importante que la conozcas)
+* WeasyPrint will fail
+* Errors related to gobject, pango, or similar libraries may appear
 
-Si quieres evitar TODO este problema en producción:
+---
 
-👉 podrías usar:
+ALTERNATIVE LIBRARY
 
-❌ WeasyPrint (requiere sistema)
+If you want to avoid system-level dependencies:
 
-✅ xhtml2pdf (solo Python)
+xhtml2pdf
 
-👉 pero:
+Comparison:
 
-Librería	Calidad PDF	Facilidad
-WeasyPrint	🔥 Alta	😵 Media
-xhtml2pdf	😐 Media	😀 Fácil
-🚀 RECOMENDACIÓN REAL
+WeasyPrint:
 
-👉 Para tu proyecto actual:
+* High PDF quality
+* Medium installation complexity
 
-✔ Quédate con WeasyPrint (hiciste todo bien)
-✔ Solo documenta instalación por OS
+xhtml2pdf:
 
-🧾 Lo que deberías dejar en tu README
-Windows
-1. Instalar GTK3 Runtime
-2. Agregar al PATH:
-   C:\Program Files\GTK3-Runtime Win64\bin
-3. pip install -r requirements.txt
-🧠 RESUMEN FINAL
+* Medium PDF quality
+* Easy installation
 
-👉 En Windows SÍ funciona
-👉 Pero necesita instalación manual extra
+---
 
-✔ No cambies tu proyecto
-✔ Solo documenta bien
+RECOMMENDATION
 
-🔥 Conclusión honesta
+For this project:
 
-👉 Este problema lo tienen TODOS los que usan WeasyPrint
-👉 No es error tuyo
-👉 Es parte del stack
+* Use WeasyPrint for better PDF quality
+* Ensure proper installation steps are followed depending on the OS
+* Document installation clearly for all environments
 
-Si quieres dejar esto ultra profesional, te hago:
+---
 
-👉 README con instalación para Mac / Linux / Windows listo para GitHub
+SUMMARY
 
-y ya quedas con repo de nivel real 👌
+* WeasyPrint works on Windows, MacOS, and Linux
+* Windows requires additional GTK installation
+* MacOS requires Homebrew and system libraries
+* This is a known requirement and not a project issue
+
+---
